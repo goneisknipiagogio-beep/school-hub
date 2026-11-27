@@ -11,7 +11,7 @@ function christmasHomeCard(){return today()<='2026-11-29'?'<section class="card 
 function christmasPhotoSection(n){if(!christmasAnnouncement(n))return '';const parts=n.text.split('\n\n📸 Μια χριστουγεννιάτικη ανάμνηση');if(parts.length<2)return '';const block='📸 Μια χριστουγεννιάτικη ανάμνηση'+parts[1],paragraphs=block.split('\n\n');return '<section class="christmas-photo-section" id="christmas-party-photos" tabindex="-1"><span class="new-badge">Νέο · 27 Νοεμβρίου</span><h3>'+esc(paragraphs[0])+'</h3><p>'+esc(paragraphs.slice(1).join('\n\n'))+'</p><button class="sample-preview christmas-backdrop" type="button" data-party-photo aria-label="Μεγέθυνση χριστουγεννιάτικου σκηνικού"><img src="christmas-photo-backdrop-2026.webp" width="960" height="723" alt="Χριστουγεννιάτικο σκηνικό με στολισμένα δέντρα, κόκκινες κουρτίνες και δώρα." decoding="async"></button></section>'}
 function announcementText(n){if(christmasAnnouncement(n)){let body=esc(n.text.replace(/\n\n📝 [^\n]+/,'').split('\n\n📸 Μια χριστουγεννιάτικη ανάμνηση')[0]);for(const phrase of ['με αποκορύφωμα τη φωταγώγηση του σχολείου μας!','Κυριακή 29 Νοεμβρίου 2026','15:00','Κ΄ Νηπιαγωγείο Λεμεσού','παιχνίδια, δραστηριότητες και δημιουργική απασχόληση','hot dogs, πίτσα (και νηστίσιμη) και ντόνατς','καφές, αναψυκτικά, χυμοί και μπύρα','μέχρι τη Δευτέρα 23 Νοεμβρίου'])body=body.replace(phrase,'<strong>'+phrase+'</strong>');return body.replace(/\n/g,'<br>')}const text=esc(n.text),sentence="Στόχος μας είναι να συγκεντρώσουμε 113 δώρα, ώστε όλα τα παιδιά να πάρουν το δώρο τους.";return n.date==='2026-11-13'&&n.title==='Χριστουγεννιάτικη κλήρωση: προσφορά δώρων και κουπονιών'?text.replace(sentence,'<strong>'+sentence+'</strong>'):text}
 function announcementDocument(n){const schoolDocs=window.schoolNoticeDocuments?.(n);if(schoolDocs)return schoolDocs;if(christmasAnnouncement(n))return '<button class="sample-preview christmas-invitation" type="button" data-party-invitation aria-label="Μεγέθυνση χριστουγεννιάτικης πρόσκλησης"><img src="christmas-invitation-2026.webp" width="855" height="776" alt="Πρόσκληση στη χριστουγεννιάτικη εκδήλωση του Κ΄ Νηπιαγωγείου Λεμεσού, Κυριακή 29 Νοεμβρίου 2026, στις 15:00." loading="lazy" decoding="async"></button>';return n.date==='2026-11-13'&&n.title==='Χριστουγεννιάτικη κλήρωση: προσφορά δώρων και κουπονιών'?'<p><a class="btn announcement-details" href="christmas-raffle-letter-2026.jpg" target="_blank" rel="noopener noreferrer">Δείτε την επιστολή →</a></p>':''}
-function head(title,intro){return `<a class="back" href="#home">← Αρχική</a><h1>${title}</h1><p class="intro">${intro}</p>`}
+function head(title,intro){const back=location.hash.startsWith('#news/')?'<a class="back" href="#news" data-announcement-back>← Πίσω</a>':'<a class="back" href="#home">← Αρχική</a>';return `${back}<h1>${title}</h1><p class="intro">${intro}</p>`}
 function activityStatus(start,end=start,deadline=false,day=today()){
  const past=end<day,ongoing=start<day&&end>=day;
  return {start,end,past,deadline,kind:past?'past':start===day||ongoing?'current':'upcoming',label:deadline?(past?'Η προθεσμία έληξε':end===day?'Λήγει σήμερα':'Έως '+date(end)):past?'Ολοκληρώθηκε':ongoing?'Σε εξέλιξη':start===day?'Σήμερα':'Προσεχώς'};
@@ -87,7 +87,7 @@ const committeeContacts=[
 function contactPage(){return head('Επικοινωνία','Τα στοιχεία επικοινωνίας του σχολείου και του Συνδέσμου Γονέων.')+`<section class="card"><h2>Το σχολείο</h2><p>Κ' Νηπιαγωγείο Λεμεσού (Αγ. Παντελεήμονα)</p><p><a class="btn primary" href="tel:+35725692875">Κλήση στο 25 692875</a></p><p><a class="contact-email" href="mailto:nip-lemesos20-lem@schools.ac.cy">nip-lemesos20-lem@schools.ac.cy</a></p><a href="#info">Οδηγίες για απουσίες παιδιών →</a></section><div class="section-head"><h2>Σύνδεσμος Γονέων</h2></div><section class="card info-section"><p>Email Συνδέσμου Γονέων</p><a class="contact-email" href="mailto:sg-nip-lemesos20-lem@schools.ac.cy">sg-nip-lemesos20-lem@schools.ac.cy</a></section><div class="grid two">${committeeContacts.map(([role,name,phone])=>`<article class="card committee-contact"><span class="muted">${esc(role)}</span><h3>${esc(name)}</h3><a class="btn" href="tel:+357${phone}" aria-label="Κλήση: ${esc(name)}, ${phone}">${phone.slice(0,2)} ${phone.slice(2)}</a></article>`).join('')}</div>`}
 
 function render(){const hash=location.hash.slice(1)||'home';const searchDay=/^calendar\/\d{4}-\d{2}-\d{2}$/.test(hash)?hash.slice(9):null;const route=searchDay?'calendar':hash==='menu-month'?'menu':hash==='info/app'?'info':hash.startsWith('news/')?'news':hash;if(hash==='menu-month')menuView='month';const pages={home,menu,teachers:teacherPage,afterschool,news,calendar,info,'lost-property':lostPropertyPage,contact:contactPage,registration:registrationPage,'edea-help':edeaHelpPage,regulations:regulationsPage,absences:absencesPage};$('#content').innerHTML=(D.preview&&!(route==='news'&&newsIsLoading())?'<div class="preview">Εμφανίζεται το αποθηκευμένο αντίγραφο μέχρι να φορτωθούν οι τελευταίες ενημερώσεις.</div>':'')+(searchDay?searchCalendarPage(searchDay):(pages[route]||home)());document.querySelectorAll('nav a').forEach(a=>{const active=a.hash==='#'+route||(['afterschool','lost-property','edea-help'].includes(route)&&a.hash==='#info');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(route==='home'||!pages[route]){bindLunch();bindShortcut();window.bindRecentUpdates?.();}if(route==='menu')bindMenu();if(route==='calendar'&&!searchDay)bindCalendar();if(route==='lost-property')bindLostProperty();if(route==='news'){if(hash.startsWith('news/'))$('#content').insertAdjacentHTML('beforeend','<p><a href="#news">Όλες οι ανακοινώσεις →</a></p>');bindInvitations();bindPhotography();}document.title=($('#content h1')?.textContent||'Αρχική')+' · Ενημέρωση Γονέων';window.bindNotifications?.();refreshSiteSearch();if(hash==='news/christmas-2026-11-29-details/photos')requestAnimationFrame(()=>{const section=document.querySelector('#christmas-party-photos');section?.scrollIntoView({block:'start'});section?.focus({preventScroll:true})});if(hash==='info/app')requestAnimationFrame(()=>{const guide=document.querySelector('#app-guide');guide?.scrollIntoView({block:'start'});guide?.focus({preventScroll:true})})}
-addEventListener('hashchange',()=>{render();scrollTo(0,0);$('#content').focus({preventScroll:true})});initSiteSearch();render();window.initNotifications?.();
+addEventListener('hashchange',handleSiteNavigation);initSiteSearch();render();window.initNotifications?.();
 
 if(typeof loadSchoolData==='function')loadSchoolData();
 
@@ -100,3 +100,27 @@ function edeaHomeCard(){return '<section class="card deadline-card edea-home-not
 const desktopLayoutQuery=matchMedia("(min-width:1201px) and (hover:hover) and (pointer:fine)");
 function positionSiteNavigation(){const nav=document.querySelector("nav");const anchor=document.querySelector(desktopLayoutQuery.matches?"header":"footer");if(nav&&anchor)anchor.insertAdjacentElement("afterend",nav)}
 desktopLayoutQuery.addEventListener("change",positionSiteNavigation);positionSiteNavigation();
+
+// Only return through entries visited inside this page, never to an external site.
+const siteNavigationToken=Date.now().toString(36)+Math.random().toString(36).slice(2);
+let siteNavigationSequence=0,siteNavigationRestoring=false;
+let siteNavigationCurrent={id:0,hash:location.hash||'#home',previous:null,y:window.scrollY||0};
+const siteNavigationEntries=new Map([[0,siteNavigationCurrent]]);
+function saveSiteNavigationEntry(){try{history.replaceState({...history.state,schoolHubNavigation:{token:siteNavigationToken,id:siteNavigationCurrent.id,hash:siteNavigationCurrent.hash}},'',location.href)}catch{}}
+function handleSiteNavigation(){
+ const hash=location.hash||'#home',state=history.state?.schoolHubNavigation;
+ const known=state?.token===siteNavigationToken&&state.hash===hash?siteNavigationEntries.get(state.id):null;
+ siteNavigationRestoring=true;
+ siteNavigationCurrent=known||{id:++siteNavigationSequence,hash,previous:siteNavigationCurrent.id,y:0};
+ siteNavigationEntries.set(siteNavigationCurrent.id,siteNavigationCurrent);saveSiteNavigationEntry();
+ const y=siteNavigationCurrent.y;render();scrollTo(0,y);$('#content').focus({preventScroll:true});
+ requestAnimationFrame(()=>{if(known)scrollTo(0,y);siteNavigationRestoring=false;siteNavigationCurrent.y=window.scrollY||0});
+}
+saveSiteNavigationEntry();
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('scroll',()=>{if(!siteNavigationRestoring)siteNavigationCurrent.y=window.scrollY||0},{passive:true});
+document.addEventListener('click',event=>{
+ const link=event.target.closest?.('[data-announcement-back]');
+ if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ if(siteNavigationCurrent.previous!==null&&siteNavigationEntries.has(siteNavigationCurrent.previous)){event.preventDefault();history.back()}
+});

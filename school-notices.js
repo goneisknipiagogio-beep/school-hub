@@ -49,7 +49,7 @@ window.schoolNoticeFor=schoolNoticeFor;window.schoolNoticeId=schoolNoticeId;wind
 function schoolNoticeCalendarOptions(n){
  const id=schoolNoticeId(n),gala=id==='christmas-school-celebration-2026-12-09',music=id==='christmas-music-workshop-2026-12-10';if(!gala&&!music)return null;
  const date=gala?'2026-12-09':'2026-12-10';if(date<today())return '';
- const slots=gala?[['Α΄1 και Α΄2','18:00'],['Α΄3, Α΄4 και Α΄5','19:15']]:[['A1','09:00'],['A2','08:00'],['A3','12:00'],['A4','10:00'],['A5','11:00']];
+ const slots=gala?[['A1 και A2','18:00'],['A3, A4 και A5','19:15']]:[['A1','09:00'],['A2','08:00'],['A3','12:00'],['A4','10:00'],['A5','11:00']];
  return '<details class="calendar-export"><summary>'+icon('calendar')+' Προσθήκη στο ημερολόγιο</summary><p class="muted">Επιλέξτε το τμήμα του παιδιού σας:</p><div class="calendar-export-links">'+slots.map(([group,time])=>{const item={date,time,durationMinutes:45,title:(gala?'Χριστουγεννιάτικη γιορτή':'Χριστουγεννιάτικο μουσικό εργαστήρι')+' · '+group,location:'Κ΄ Νηπιαγωγείο Λεμεσού (Αγ. Παντελεήμονα)',description:n.title+'\nΤμήματα: '+group};const url=new URL(googleCalendarUrl(item));url.searchParams.set('details',item.description+'\n\nΠληροφορίες: https://goneisknip.com/#news/'+id+'\nΗ αποθηκευμένη καταχώριση δεν ενημερώνεται αυτόματα.');return '<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(url.href)+'" aria-label="Google Calendar: '+esc(item.title)+' · '+time+'">'+esc(group)+' · '+time+'–'+calendarEndClock(item)+' ↗</a>'}).join('')+'</div><p class="muted">Ανοίγει στο Google Calendar. Η καταχώριση αποθηκεύεται στο δικό σας ημερολόγιο και δεν ενημερώνεται αυτόματα.</p></details>';
 }
 window.schoolNoticeCalendarOptions=schoolNoticeCalendarOptions;
