@@ -1,0 +1,47 @@
+// December notices share a safe, editable plain-text format in the content Sheet.
+const schoolNoticeDefinitions=[
+ {
+  "id": "december-2026-activities",
+  "title": "Δραστηριότητες Δεκεμβρίου · Πρόγραμμα και συμμετοχή €15",
+  "start": "2026-12-01",
+  "end": "2026-12-22"
+ },
+ {
+  "id": "christmas-school-celebration-2026-12-09",
+  "title": "Χριστουγεννιάτικη γιορτή του σχολείου · 9 Δεκεμβρίου",
+  "start": "2026-12-09"
+ },
+ {
+  "id": "christmas-music-workshop-2026-12-10",
+  "title": "Χριστουγεννιάτικο μουσικό εργαστήρι για παιδιά και γονείς · 10 Δεκεμβρίου",
+  "start": "2026-12-10"
+ },
+ {
+  "id": "december-2026-lunch-payment",
+  "title": "Ολοήμερο · Σίτιση Δεκεμβρίου",
+  "start": "2026-12-11",
+  "deadline": true
+ },
+ {
+  "id": "school-collection-times-2026-11-27",
+  "title": "Σημείωση σχολείου σχετικά με τις ώρες αποχώρησης"
+ },
+ {
+  "id": "school-health-reminders-2026-11-27",
+  "title": "Υπενθυμίσεις υγείας"
+ },
+ {
+  "id": "christmas-cinema-popcorn-2026-12-21",
+  "title": "Χριστουγεννιάτικο σινεμά · Δήλωση για το ποπ κορν",
+  "start": "2026-12-21",
+  "popcorn": true
+ }
+];
+function schoolNoticeFor(n){return schoolNoticeDefinitions.find(d=>d.title===n.title)}
+function schoolNoticeId(n){return schoolNoticeFor(n)?.id}
+function schoolNoticeRank(n){const i=schoolNoticeDefinitions.findIndex(d=>d.title===n.title);return i<0?100:i}
+function schoolNoticeActivity(n){const d=schoolNoticeFor(n);return d?.start?activityStatus(d.start,d.end||d.start,!!d.deadline):null}
+function schoolNoticeBody(n){if(n.source!=='december-2026')return null;const inline=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');return n.text.split(/\n\n+/).map(block=>{const lines=block.split('\n');if(lines[0].startsWith('|')){const cells=line=>line.split('|').slice(1,-1).map(s=>s.trim());const headings=cells(lines[0]);return '<div class="school-notice-table"><table><thead><tr>'+headings.map(h=>'<th scope="col">'+inline(h)+'</th>').join('')+'</tr></thead><tbody>'+lines.slice(2).map(line=>'<tr>'+cells(line).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}if(lines.every(l=>l.startsWith('- ')))return '<ul class="school-notice-list">'+lines.map(l=>'<li>'+inline(l.slice(2))+'</li>').join('')+'</ul>';return '<p>'+lines.map(inline).join('<br>')+'</p>'}).join('')}
+function schoolNoticeDocuments(n){return ''}
+function schoolNoticeHomeCard(){const t=today();if(t<'2026-11-30'||t>'2026-12-22')return '';return '<section class="card info-section december-home"><h2>Δεκέμβριος στο σχολείο μας</h2><p>'+(t<='2026-12-01'?'Ημέρα του Κόκκινου · 1 Δεκεμβρίου<br>':'')+(t<='2026-12-04'?'Συμμετοχή €15 έως 4 Δεκεμβρίου':'Γιορτές, εργαστήρια και δραστηριότητες για τα παιδιά μας.')+'</p><a class="btn" href="#news/december-2026-activities">Δείτε το πρόγραμμα και τις οδηγίες →</a></section>'}
+window.schoolNoticeFor=schoolNoticeFor;window.schoolNoticeId=schoolNoticeId;window.schoolNoticeRank=schoolNoticeRank;window.schoolNoticeActivity=schoolNoticeActivity;window.schoolNoticeBody=schoolNoticeBody;window.schoolNoticeDocuments=schoolNoticeDocuments;window.schoolNoticeHomeCard=schoolNoticeHomeCard;

@@ -8,6 +8,7 @@ function searchNormal(text){
  .replace(/ei|oi|ui/g,'i').replace(/ai/g,'e').replace(/ou/g,'u').replace(/[^a-z0-9]+/g,' ').trim();
 }
 function searchNewsId(n){
+ const schoolId=window.schoolNoticeId?.(n);if(schoolId)return schoolId;
  const existing=announcementId(n);if(existing)return existing;
  let hash=2166136261;for(const c of n.title)hash=Math.imul(hash^c.charCodeAt(0),16777619);
  return 'notice-'+n.date+'-'+(hash>>>0).toString(36);
