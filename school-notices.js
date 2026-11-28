@@ -53,3 +53,18 @@ function schoolNoticeCalendarOptions(n){
  return '<details class="calendar-export"><summary>'+icon('calendar')+' Προσθήκη στο ημερολόγιο</summary><p class="muted">Επιλέξτε το τμήμα του παιδιού σας:</p><div class="calendar-export-links">'+slots.map(([group,time])=>{const item={date,time,durationMinutes:45,title:(gala?'Χριστουγεννιάτικη γιορτή':'Χριστουγεννιάτικο μουσικό εργαστήρι')+' · '+group,location:'Κ΄ Νηπιαγωγείο Λεμεσού (Αγ. Παντελεήμονα)',description:n.title+'\nΤμήματα: '+group};const url=new URL(googleCalendarUrl(item));url.searchParams.set('details',item.description+'\n\nΠληροφορίες: https://goneisknip.com/#news/'+id+'\nΗ αποθηκευμένη καταχώριση δεν ενημερώνεται αυτόματα.');return '<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(url.href)+'" aria-label="Google Calendar: '+esc(item.title)+' · '+time+'">'+esc(group)+' · '+time+'–'+calendarEndClock(item)+' ↗</a>'}).join('')+'</div><p class="muted">Ανοίγει στο Google Calendar. Η καταχώριση αποθηκεύεται στο δικό σας ημερολόγιο και δεν ενημερώνεται αυτόματα.</p></details>';
 }
 window.schoolNoticeCalendarOptions=schoolNoticeCalendarOptions;
+
+// Personal calendar drafts only; parents choose their reminder and save in Google Calendar.
+function announcementReminder(n){
+ const reminders={
+  'Δραστηριότητες Δεκεμβρίου · Πρόγραμμα και συμμετοχή €15':{date:'2026-12-04',title:'Συμμετοχή €15 για τις δραστηριότητες Δεκεμβρίου',details:'Παραδώστε προσωπικά €15 στη δασκάλα του παιδιού σας και υπογράψτε κατά την παράδοση.'},
+  'Ολοήμερο · Σίτιση Δεκεμβρίου':{date:'2026-12-11',title:'Σίτιση Δεκεμβρίου · Πληρωμή €50',details:'Παραδώστε €50 προσωπικά στη διεύθυνση του σχολείου κατά την πρωινή προσέλευση και υπογράψτε στον κατάλογο. Όχι χρήματα στις τσάντες των παιδιών.'},
+  'Χριστουγεννιάτικη κλήρωση: προσφορά δώρων και κουπονιών':{date:'2026-12-15',title:'Προσφορά δώρων για τη χριστουγεννιάτικη κλήρωση',details:'Παραδώστε τα δώρα ή κουπόνια στο σχολείο, είτε μέσω του παιδιού στην/στον εκπαιδευτικό του είτε προσωπικά.'}
+ };
+ const item=Object.hasOwn(reminders,n.title)?reminders[n.title]:null;if(!item||item.date<today())return '';
+ const next=new Date(Date.parse(item.date+'T12:00:00Z')+86400000).toISOString().slice(0,10);
+ const url=new URL('https://calendar.google.com/calendar/render');url.searchParams.set('action','TEMPLATE');url.searchParams.set('text',item.title);url.searchParams.set('dates',item.date.replaceAll('-','')+'/'+next.replaceAll('-',''));url.searchParams.set('ctz','Asia/Nicosia');url.searchParams.set('details',item.details+'\nΠροθεσμία: '+date(item.date,{day:'numeric',month:'long',year:'numeric'})+'\n\nΠληροφορίες: https://goneisknip.com/#news/'+searchNewsId(n)+'\nΗ καταχώριση δεν ενημερώνεται αυτόματα.');
+ const alarm='<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3 2 6m17-3 3 3M7 20l-2 2m12-2 2 2"/></svg>';
+ return '<div class="announcement-reminder"><p><a class="btn announcement-details" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer" aria-label="Ορισμός υπενθύμισης: '+esc(item.title)+'">'+alarm+' Ορισμός υπενθύμισης</a></p><p class="muted">Ανοίγει στο Google Calendar. Επιλέξτε πότε θέλετε να λαμβάνετε υπενθύμιση και αποθηκεύστε την καταχώριση.</p></div>';
+}
+window.announcementReminder=announcementReminder;
