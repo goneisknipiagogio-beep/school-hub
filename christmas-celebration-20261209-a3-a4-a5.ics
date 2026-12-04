@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//goneisknip.com//School events//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-celebration-20261209-a3-a4-a5@goneisknip.com
+DTSTAMP:20261204T080000Z
+DTSTART:20261209T171500Z
+DTEND:20261209T180000Z
+SUMMARY:Χριστουγεννιάτικη γιορτή · A3\, A4 και A
+ 5
+LOCATION:Κ΄ Νηπιαγωγείο Λεμεσού (Αγ. Παντελεή
+ μονα)
+DESCRIPTION:Χριστουγεννιάτικη γιορτή του σχολ
+ είου. Τμήματα: A3\, A4 και A5.\nΟι παραστάσεις 
+ θα αρχίσουν ακριβώς στην καθορισμένη ώρ
+ α. Παρακαλούμε να είστε στην ώρα σας.\n\nΠλ
+ ηροφορίες: https://goneisknip.com/#news/christmas-school-celebrat
+ ion-2026-12-09\nΗ καταχώριση δεν ενημερώνεται α
+ υτόματα.
+URL:https://goneisknip.com/#news/christmas-school-celebration-2026-12-09
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//goneisknip.com//School events//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-celebration-20261209-a1-a2@goneisknip.com
+DTSTAMP:20261204T080000Z
+DTSTART:20261209T160000Z
+DTEND:20261209T164500Z
+SUMMARY:Χριστουγεννιάτικη γιορτή · A1 και A2
+LOCATION:Κ΄ Νηπιαγωγείο Λεμεσού (Αγ. Παντελεή
+ μονα)
+DESCRIPTION:Χριστουγεννιάτικη γιορτή του σχολ
+ είου. Τμήματα: A1 και A2.\nΟι παραστάσεις θα 
+ αρχίσουν ακριβώς στην καθορισμένη ώρα. Π
+ αρακαλούμε να είστε στην ώρα σας.\n\nΠληρο
+ φορίες: https://goneisknip.com/#news/christmas-school-celebration-20
+ 26-12-09\nΗ καταχώριση δεν ενημερώνεται αυτό
+ ματα.
+URL:https://goneisknip.com/#news/christmas-school-celebration-2026-12-09
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
