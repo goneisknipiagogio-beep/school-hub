@@ -1,34 +1,27 @@
 // Update this date whenever items are added or collected.
-const lostPropertyUpdated="2026-11-27";
+const lostPropertyUpdated="2026-12-04";
 const lostPropertyItems=[
- {
- "src": "lost-property-20261127-1.webp",
- "added": "2026-11-27",
- "width": 960,
- "height": 1280,
- "alt": "Ροζ μεταλλιζέ αμάνικο μπουφάν με φερμουάρ και δύο τσέπες."
-},
- {
-  "src": "lost-property-20261119-1.webp",
-  "added": "2026-11-19",
-  "width": 960,
-  "height": 1280,
-  "alt": "Τζιν μπουφάν με κουμπιά και δύο τσέπες στο μπροστινό μέρος."
- },
- {
-  "src": "lost-property-20261119-2.webp",
-  "added": "2026-11-19",
-  "width": 960,
-  "height": 1280,
-  "alt": "Μπορντό ζακέτα με κουκούλα και φερμουάρ."
- },
- {
-  "src": "lost-property-20261119-3.webp",
-  "added": "2026-11-19",
-  "width": 960,
-  "height": 1280,
-  "alt": "Μαύρη ζακέτα Puma με φερμουάρ και λευκές λεπτομέρειες."
- }
+  {
+    "src": "lost-property-20261204-1.webp",
+    "added": "2026-12-04",
+    "width": 960,
+    "height": 1280,
+    "alt": "Γκρι ζακέτα με κουκούλα, φερμουάρ και σχέδιο «Girl Power»."
+  },
+  {
+    "src": "lost-property-20261119-1.webp",
+    "added": "2026-11-19",
+    "width": 960,
+    "height": 1280,
+    "alt": "Τζιν μπουφάν με κουμπιά και δύο τσέπες στο μπροστινό μέρος."
+  },
+  {
+    "src": "lost-property-20261119-2.webp",
+    "added": "2026-11-19",
+    "width": 960,
+    "height": 1280,
+    "alt": "Μπορντό ζακέτα με κουκούλα και φερμουάρ."
+  }
 ];
 function lostPropertyHasNew(){return lostPropertyItems.some(item=>announcementIsNew(item.added))}
 function lostPropertyNewLabel(){return lostPropertyHasNew()?'<span class="new-badge">Νέα αντικείμενα</span>':''}
