@@ -1,6 +1,6 @@
 // Read-only fallback snapshot of school information.
 window.SCHOOL_DATA = {
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "preview": true,
   "sources": [
     {
@@ -728,14 +728,6 @@ window.SCHOOL_DATA = {
     ]
   ],
   "news": [
-    {
-      "date": "2026-12-01",
-      "title": "Το μενού Δεκεμβρίου είναι διαθέσιμο",
-      "text": "Αναρτήθηκε το μενού σίτισης του ολοήμερου για τον Δεκέμβριο. Μπορείτε να δείτε τα γεύματα και τα επιδόρπια ανά ημέρα, καθώς και ολόκληρο το μενού του μήνα.",
-      "classes": [],
-      "source": "menu-december-2026",
-      "section": "menu"
-    },
     {
       "date": "2026-11-27",
       "title": "Χριστουγεννιάτικη γιορτή του σχολείου · 9 Δεκεμβρίου",
