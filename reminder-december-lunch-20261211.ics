@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//goneisknip.com//School events//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reminder-december-lunch-20261211@goneisknip.com
+DTSTAMP:20261204T080000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Σίτιση Δεκεμβρίου · Πληρωμή €50
+DESCRIPTION:Παραδώστε €50 προσωπικά στη διεύθυ
+ νση του σχολείου κατά την πρωινή προσέλε
+ υση και υπογράψτε στον κατάλογο. Όχι χρή
+ ματα στις τσάντες των παιδιών.\nΠροθεσμί
+ α: 2026-12-11\n\nΠληροφορίες: https://goneisknip.com/#news/dec
+ ember-2026-lunch-payment\nΗ καταχώριση δεν ενημερών
+ εται αυτόματα.
+URL:https://goneisknip.com/#news/december-2026-lunch-payment
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

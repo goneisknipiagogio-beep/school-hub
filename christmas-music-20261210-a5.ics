@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//goneisknip.com//School events//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-music-20261210-a5@goneisknip.com
+DTSTAMP:20261204T080000Z
+DTSTART:20261210T090000Z
+DTEND:20261210T094500Z
+SUMMARY:Χριστουγεννιάτικο μουσικό εργαστήρ
+ ι · A5
+LOCATION:Κ΄ Νηπιαγωγείο Λεμεσού (Αγ. Παντελεή
+ μονα)
+DESCRIPTION:Χριστουγεννιάτικο μουσικό εργαστ
+ ήρι για παιδιά και γονείς. Τμήμα: A5. Παρακ
+ αλούμε να προσέλθετε στην ώρα σας.\n\nΠληρ
+ οφορίες: https://goneisknip.com/#news/christmas-music-workshop-2026
+ -12-10\nΗ καταχώριση δεν ενημερώνεται αυτόμ
+ ατα.
+URL:https://goneisknip.com/#news/christmas-music-workshop-2026-12-10
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

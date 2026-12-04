@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//goneisknip.com//School events//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reminder-raffle-gifts-20261215@goneisknip.com
+DTSTAMP:20261204T080000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Προσφορά δώρων για τη χριστουγεννιά
+ τικη κλήρωση
+DESCRIPTION:Παραδώστε τα δώρα ή κουπόνια στο σ
+ χολείο\, είτε μέσω του παιδιού στην/στον 
+ εκπαιδευτικό του είτε προσωπικά.\nΠροθεσ
+ μία: 15 Δεκεμβρίου 2026\n\nΠληροφορίες: https://go
+ neisknip.com/#news/notice-2026-11-13-gkzxmt\nΗ καταχώριση δε
+ ν ενημερώνεται αυτόματα.
+URL:https://goneisknip.com/#news/notice-2026-11-13-gkzxmt
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

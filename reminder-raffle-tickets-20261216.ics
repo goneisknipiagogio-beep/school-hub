@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//goneisknip.com//School events//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reminder-raffle-tickets-20261216@goneisknip.com
+DTSTAMP:20261204T080000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Επιστροφή λαχείων χριστουγεννιάτικ
+ ης κλήρωσης
+DESCRIPTION:Επιστρέψτε το συμπληρωμένο έντυπο
+  μαζί με το αντίστοιχο ποσό. Κάθε παιδί έ
+ χει 10 λαχνούς\, αξίας €1 ο καθένας.\nΠροθε
+ σμία: 2026-12-16\n\nΠληροφορίες: https://goneisknip.com/#ne
+ ws/christmas-raffle-tickets-2026\nΗ καταχώριση δεν ενημ
+ ερώνεται αυτόματα.
+URL:https://goneisknip.com/#news/christmas-raffle-tickets-2026
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

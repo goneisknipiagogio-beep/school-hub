@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//goneisknip.com//School events//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reminder-december-activities-20261204@goneisknip.com
+DTSTAMP:20261204T080000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Συμμετοχή €15 για τις δραστηριότητες
+  Δεκεμβρίου
+DESCRIPTION:Παραδώστε προσωπικά €15 στη δασκάλ
+ α του παιδιού σας και υπογράψτε κατά την 
+ παράδοση.\nΠροθεσμία: 2026-12-04\n\nΠληροφορίε
+ ς: https://goneisknip.com/#news/december-2026-activities\nΗ καταχώ
+ ριση δεν ενημερώνεται αυτόματα.
+URL:https://goneisknip.com/#news/december-2026-activities
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
