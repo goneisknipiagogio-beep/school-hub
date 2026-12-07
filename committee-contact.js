@@ -1,15 +1,15 @@
 // Public delivery URL only. No account credentials or private messages in this file.
 window.COMMITTEE_CONTACT_URL = 'https://script.google.com/macros/s/AKfycbxHCskZkdTyM3f1505MmuSCIsfYjGffex6KvmSsc0zf-it-Um0zMrSPn-x6fUwpH6vY/exec';
 window.committeeContactCard = function(){
-  return '<a class="card feature committee-message-card" href="#committee-contact"><h2>Επικοινωνία με τον Σύνδεσμο Γονέων</h2><p>Στείλτε μας το μήνυμά σας επώνυμα ή ανώνυμα. →</p></a>';
+  return '<a class="card feature committee-message-card" href="#contact/message"><h2>Επικοινωνία με τον Σύνδεσμο Γονέων</h2><p>Στείλτε μας το μήνυμά σας επώνυμα ή ανώνυμα. →</p></a>';
 };
 window.committeeContactHomeCard = function(){
   const day=today();
-  if(day<'2026-12-07'||day>'2026-12-14')return '';
-  return '<a class="card feature" href="#committee-contact"><h3>Επικοινωνία με τον Σύνδεσμο Γονέων</h3><p>Κάτι που σας απασχολεί; Στείλτε μας το μήνυμά σας επώνυμα ή ανώνυμα. →</p></a>';
+  if(day<'2026-12-07'||day>'2026-12-11')return '';
+  return '<a class="committee-contact-strip" href="#contact/message"><strong>Έχετε κάποια πρόταση ή κάτι που σας απασχολεί;</strong><span>Στείλτε μήνυμα στον Σύνδεσμο Γονέων, επώνυμα ή ανώνυμα. →</span></a>';
 };
-window.committeeContactPage = function(){
-  return head('Επικοινωνία με τον Σύνδεσμο Γονέων','Έχετε κάποια πρόταση ή κάτι που σας απασχολεί και θα θέλατε να μοιραστείτε με τον Σύνδεσμο Γονέων; Μπορείτε να στείλετε το μήνυμά σας επώνυμα ή ανώνυμα.')+`<form class="card committee-message-form" id="committee-message-form">
+window.committeeMessageForm = function(){
+  return `<form class="card committee-message-form" id="committee-message-form">
   <label for="committee-message">Το μήνυμά σας <span class="muted">(υποχρεωτικό)</span></label>
   <textarea id="committee-message" name="message" rows="5" maxlength="5000" required placeholder="Γράψτε το μήνυμά σας…"></textarea>
   <label for="committee-name">Όνομα <span class="muted">(προαιρετικό)</span></label>
