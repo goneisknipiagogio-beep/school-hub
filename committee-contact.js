@@ -3,11 +3,7 @@ window.COMMITTEE_CONTACT_URL = 'https://script.google.com/macros/s/AKfycbxHCskZk
 window.committeeContactCard = function(){
   return '<a class="card feature committee-message-card" href="#contact/message"><h2>Επικοινωνία με τον Σύνδεσμο Γονέων</h2><p>Στείλτε μας το μήνυμά σας επώνυμα ή ανώνυμα. →</p></a>';
 };
-window.committeeContactHomeCard = function(){
-  const day=today();
-  if(day<'2026-12-07'||day>'2026-12-11')return '';
-  return '<a class="committee-contact-strip" href="#contact/message"><strong>Έχετε κάποια πρόταση ή κάτι που σας απασχολεί;</strong><span>Στείλτε μήνυμα στον Σύνδεσμο Γονέων, επώνυμα ή ανώνυμα. →</span></a>';
-};
+window.committeeContactHomeCard = function(){return '';};
 window.committeeMessageForm = function(){
   return `<form class="card committee-message-form" id="committee-message-form">
   <label for="committee-message">Το μήνυμά σας <span class="muted">(υποχρεωτικό)</span></label>

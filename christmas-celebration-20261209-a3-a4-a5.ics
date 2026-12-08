@@ -5,20 +5,25 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:christmas-celebration-20261209-a3-a4-a5@goneisknip.com
-DTSTAMP:20261204T080000Z
+DTSTAMP:20261208T080000Z
+SEQUENCE:1
 DTSTART:20261209T171500Z
 DTEND:20261209T180000Z
 SUMMARY:Χριστουγεννιάτικη γιορτή · A3\, A4 και A
  5
-LOCATION:Κ΄ Νηπιαγωγείο Λεμεσού (Αγ. Παντελεή
- μονα)
+LOCATION:Αίθουσα πολλαπλής χρήσης Κ΄ Δημοτικ
+ ού Σχολείου
 DESCRIPTION:Χριστουγεννιάτικη γιορτή του σχολ
- είου. Τμήματα: A3\, A4 και A5.\nΟι παραστάσεις 
- θα αρχίσουν ακριβώς στην καθορισμένη ώρ
- α. Παρακαλούμε να είστε στην ώρα σας.\n\nΠλ
- ηροφορίες: https://goneisknip.com/#news/christmas-school-celebrat
- ion-2026-12-09\nΗ καταχώριση δεν ενημερώνεται α
- υτόματα.
+ είου. Τμήματα: A3\, A4 και A5.\nΆφιξη παιδιών 19
+ :00 με τις στολές τους\, παράδοση σε εκπαιδ
+ ευτικό. Η παράσταση αρχίζει ακριβώς στην
+  καθορισμένη ώρα. Όχι προσέλευση πριν τι
+ ς 19:00.\nΤο πρωί 9/12: προσέλευση στο νηπιαγω
+ γείο έως 07:45 για τελικές πρόβες. Επιστροφ
+ ή στολών το πρωί 10/12\, χωρίς πλύσιμο.\n\nΠλη
+ ροφορίες: https://goneisknip.com/#news/christmas-school-celebratio
+ n-2026-12-09\nΗ καταχώριση δεν ενημερώνεται αυ
+ τόματα.
 URL:https://goneisknip.com/#news/christmas-school-celebration-2026-12-09
 TRANSP:OPAQUE
 END:VEVENT

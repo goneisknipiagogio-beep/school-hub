@@ -166,3 +166,6 @@ footer{line-height:1.8}
 
 /* Temporary quiet contact link above the daily menu. */
 .committee-contact-strip{display:block;margin:0 0 18px;padding:14px 18px;background:var(--soft);border:1px solid var(--line);border-radius:14px;color:var(--green);text-decoration:none;font-size:14px;line-height:1.55}.committee-contact-strip strong,.committee-contact-strip span{display:block}.committee-contact-strip:hover strong{text-decoration:underline;text-underline-offset:3px}.committee-message-section{margin-bottom:28px}.committee-message-section>p{max-width:640px}.committee-message-section>.committee-message-form{margin:20px 0 0}
+
+/* Important school instructions, grouped for quick reading. */
+.celebration-home-notice{background:#fff1d9;border-color:#dfa94a;margin-bottom:20px}.celebration-home-notice .eyebrow{color:#80501b}.celebration-home-notice h2{margin-top:8px}.celebration-arrivals{margin:16px 0}.celebration-arrivals th,.celebration-arrivals td{padding:10px 8px;font-size:14px}.school-notice-heading{margin:28px 0 12px;color:var(--green)}
