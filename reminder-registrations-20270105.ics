@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//goneisknip.com//School events//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reminder-registrations-20270105@goneisknip.com
+DTSTAMP:20261216T080000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Έναρξη εγγραφών 2027–2028
+DESCRIPTION:Οι ηλεκτρονικές εγγραφές για τη σχ
+ ολική χρονιά 2027–2028 ξεκινούν στις 5 Ιανου
+ αρίου 2027 μέσω του eΔΕΑ (https://edea.schools.ac.cy/). Π
+ ροθεσμία υποβολής αίτησης: 19 Ιανουαρίου
+  2027.\nΈναρξη εγγραφών: 5 Ιανουαρίου 2027\n\nΠλ
+ ηροφορίες: https://goneisknip.com/#news/registrations-2027-2028\n
+ Η καταχώριση δεν ενημερώνεται αυτόματα.
+URL:https://goneisknip.com/#news/registrations-2027-2028
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
