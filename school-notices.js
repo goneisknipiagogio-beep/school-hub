@@ -1,6 +1,6 @@
 // December notices share a safe, editable plain-text format in the content Sheet.
 const schoolNoticeDefinitions=[
- {"id":"christmas-celebration-photos-orders-2026","title":"Φωτογραφίες & βίντεο από τη χριστουγεννιάτικη γιορτή","start":"2026-12-18","deadline":true},
+ {"id":"christmas-celebration-photos-orders-2026","title":"Φωτογραφίες & βίντεο από τη χριστουγεννιάτικη γιορτή","start":"2026-12-22","deadline":true},
  {"id":"registrations-2027-2028","title":"Εγγραφές 2027–2028 · Προετοιμασία έως 31 Δεκεμβρίου"},
  {"id":"christmas-raffle-tickets-2026","title":"Χριστουγεννιάτικη κλήρωση · Λαχνοί και προθεσμία επιστροφής","start":"2026-12-16","deadline":true},
  {
@@ -90,6 +90,7 @@ function december15NoticeBody(n){
  const blocks=n.text.split(/\n\n+/);let preparation=false,ages=false,support=false;
  let html=blocks.map(block=>{
   const lines=block.split('\n');
+  if(id==='christmas-celebration-photos-orders-2026'&&block==='https://stefanoscy5.gallery.aftershoot.com/2026')return '<p><a class="btn primary" href="https://stefanoscy5.gallery.aftershoot.com/2026" target="_blank" rel="noopener noreferrer">Δείτε τις φωτογραφίες →</a></p>';
   if(lines.length===1&&lines[0].startsWith('### ')){
    let prefix='';if(preparation){prefix='</section>';preparation=false;}
    const heading=lines[0].slice(4);ages=heading==='Ηλικίες εγγραφής';
@@ -106,10 +107,10 @@ function december15NoticeBody(n){
   if(block==='Με βάση την ενημέρωση του Υπουργείου Παιδείας.'&&support){support=false;return '</details><p class="muted">'+text+'</p>';}
   return '<p'+(ages?' class="registration-age"':'')+'>'+text+'</p>';
  }).join('');
- if(preparation)html+='</section>';if(support)html+='</details>';return (registration?'<p class="muted">Ενημερώθηκε στις 16 Δεκεμβρίου 2026</p>':'')+html;
+ if(preparation)html+='</section>';if(support)html+='</details>';return (registration?'<p class="muted">Ενημερώθηκε στις 16 Δεκεμβρίου 2026</p>':id==='christmas-celebration-photos-orders-2026'?'<p class="muted">Ενημερώθηκε στις 17 Δεκεμβρίου 2026</p>':'')+html;
 }
 function december15HomeCard(){
  const t=today();if(t<'2026-12-15'||t>'2026-12-31')return '';
- if(t<='2026-12-18')return '<section class="card december15-home"><span class="eyebrow">Έως Παρασκευή 18 Δεκεμβρίου</span><h2>📸 Φωτογραφίες από τη χριστουγεννιάτικη γιορτή</h2><p>Δείτε τα δείγματα στο σχολείο και παραδώστε την παραγγελία σας <strong>μέχρι την Παρασκευή 18 Δεκεμβρίου</strong>.</p><a class="btn" href="#news/christmas-celebration-photos-orders-2026">Δείτε τα πακέτα και τις οδηγίες →</a></section>';
+ if(t<='2026-12-22')return '<section class="card december15-home"><span class="eyebrow">Έως Τρίτη 22 Δεκεμβρίου</span><h2>📸 Φωτογραφίες από τη χριστουγεννιάτικη γιορτή</h2><p>Οι φωτογραφίες είναι πλέον διαθέσιμες <strong>διαδικτυακά</strong>! Παραδώστε την παραγγελία σας <strong>μέχρι την Τρίτη 22 Δεκεμβρίου</strong>.</p><a class="btn" href="#news/christmas-celebration-photos-orders-2026">Δείτε τις φωτογραφίες και τις οδηγίες →</a></section>';
  return '<section class="card december15-home"><span class="eyebrow">Προετοιμασία έως 31 Δεκεμβρίου</span><h2>Εγγραφές για τη σχολική χρονιά 2027–2028</h2><p>Ολοκληρώστε τον λογαριασμό και τα απαραίτητα προφίλ στο eΔΕΑ <strong>έως 31 Δεκεμβρίου</strong>. Οι ηλεκτρονικές εγγραφές θα γίνουν <strong>5–19 Ιανουαρίου 2027</strong>.</p><a class="btn" href="#news/registrations-2027-2028">Δείτε τις οδηγίες και τις ηλικίες εγγραφής →</a></section>';
 }
