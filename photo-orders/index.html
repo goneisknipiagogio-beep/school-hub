@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+  <meta name="theme-color" content="#24594d">
+  <title>Χριστουγεννιάτικη Φωτογράφιση · Ενημέρωση Γονέων</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./photo-orders.css">
+  <script src="./config.js" defer></script>
+  <script src="./photo-orders.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Μετάβαση στη φόρμα</a>
+  <header class="brand-bar">
+    <a class="brand" href="../#home" aria-label="Ενημέρωση Γονέων · Αρχική">
+      <span class="sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></span>
+      <span>Ενημέρωση Γονέων<small>Κ΄ Νηπιαγωγείο Λεμεσού</small></span>
+    </a>
+    <span class="season" aria-hidden="true">✦</span>
+  </header>
+  <main id="content">
+    <div class="page-heading">
+      <p class="eyebrow">Σύνδεσμος Γονέων Κ΄ Νηπιαγωγείου</p>
+      <h1>Χριστουγεννιάτικη Φωτογράφιση</h1>
+      <p>Συμπληρώστε την παρακάτω φόρμα για να αποστείλετε την παραγγελία σας απευθείας στον φωτογράφο μέσω SMS. Η πληρωμή πραγματοποιείται μέσω Revolut.</p>
+    </div>
+    <noscript><div class="notice">Για τη συμπλήρωση της παραγγελίας χρειάζεται να ενεργοποιήσετε τη JavaScript στον browser σας.</div></noscript>
+    <p id="closed-message" class="notice" role="status" hidden>Η περίοδος παραγγελιών έχει ολοκληρωθεί. Σας ευχαριστούμε!</p>
+    <form id="order-form" autocomplete="off" novalidate hidden>
+      <section class="panel" aria-labelledby="student-heading">
+        <h2 id="student-heading">Στοιχεία παιδιού</h2>
+        <p class="secondary required-note">Όλα τα πεδία είναι υποχρεωτικά, εκτός αν αναφέρεται διαφορετικά.</p>
+        <div class="field">
+          <label for="student-name">Ονοματεπώνυμο μαθητή/μαθήτριας</label>
+          <input id="student-name" name="student-name" type="text" required maxlength="160" autocomplete="off" aria-describedby="student-name-error">
+          <p class="error" id="student-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="student-class">Τάξη</label>
+          <select id="student-class" name="student-class" required aria-describedby="student-class-error">
+            <option value="">Επιλέξτε τάξη</option>
+            <option>A1</option><option>A2</option><option>A3</option><option>A4</option><option>A5</option>
+          </select>
+          <p class="error" id="student-class-error" hidden></p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="packages-heading">
+        <fieldset id="package-fieldset" aria-describedby="package-error">
+          <legend id="packages-heading">Επιλέξτε πακέτο</legend>
+          <div class="package-grid">
+            <label class="package"><input type="radio" name="package" value="1" required><span><span class="package-top"><strong>Πακέτο 1</strong><b>€17,00</b></span><span class="package-description">USB με το βίντεο της παράστασης.</span></span></label>
+            <label class="package"><input type="radio" name="package" value="2" required><span><span class="package-top"><strong>Πακέτο 2</strong><b>€14,00</b></span><span class="package-description">Βίντεο της παράστασης μέσω ιδιωτικού συνδέσμου στο email σας.</span></span></label>
+            <label class="package"><input type="radio" name="package" value="3" required><span><span class="package-top"><strong>Πακέτο 3</strong><b>€25,00</b></span><span class="package-description">5 φωτογραφίες (15×20) + USB με το βίντεο της παράστασης.</span></span></label>
+            <label class="package"><input type="radio" name="package" value="4" required><span><span class="package-top"><strong>Πακέτο 4</strong><b>€22,00</b></span><span class="package-description">5 φωτογραφίες (15×20) + βίντεο της παράστασης μέσω ιδιωτικού συνδέσμου στο email σας.</span></span></label>
+          </div>
+          <p class="error" id="package-error" hidden></p>
+        </fieldset>
+        <div id="email-section" class="conditional" hidden>
+          <div class="field">
+            <label for="order-email">Email για τον ιδιωτικό σύνδεσμο βίντεο</label>
+            <input id="order-email" name="order-email" type="email" maxlength="254" autocomplete="off" inputmode="email" autocapitalize="none" spellcheck="false" disabled aria-describedby="order-email-error">
+            <p class="error" id="order-email-error" hidden></p>
+          </div>
+        </div>
+        <fieldset id="included-section" class="conditional" hidden disabled>
+          <legend>Οι 5 φωτογραφίες του πακέτου</legend>
+          <p class="secondary">Συμπληρώστε τους κωδικούς των φωτογραφιών που επιλέξατε. Περιλαμβάνονται στην τιμή του πακέτου.</p>
+          <div id="included-fields" class="photo-fields"></div>
+        </fieldset>
+      </section>
+
+      <section class="panel" aria-labelledby="extras-heading">
+        <h2 id="extras-heading">Επιπλέον φωτογραφίες <span class="optional">προαιρετικά</span></h2>
+        <p class="secondary">Μπορείτε να προσθέσετε τον ίδιο κωδικό περισσότερες φορές για επιπλέον αντίτυπα. Τα κενά πεδία δεν χρεώνονται.</p>
+        <fieldset class="extra-section">
+          <legend>Επιπλέον φωτογραφίες 15×20</legend>
+          <p class="secondary">€2,00 ανά φωτογραφία</p>
+          <div id="extra-small-fields"></div>
+          <button type="button" class="button secondary-button add-photo" data-add="small">+ Προσθήκη φωτογραφίας</button>
+          <p class="extra-subtotal" id="extra-small-subtotal">0 φωτογραφίες · €0,00</p>
+        </fieldset>
+        <fieldset class="extra-section">
+          <legend>Επιπλέον φωτογραφίες 20×30</legend>
+          <p class="secondary">€7,00 ανά φωτογραφία</p>
+          <div id="extra-large-fields"></div>
+          <button type="button" class="button secondary-button add-photo" data-add="large">+ Προσθήκη φωτογραφίας</button>
+          <p class="extra-subtotal" id="extra-large-subtotal">0 φωτογραφίες · €0,00</p>
+        </fieldset>
+      </section>
+
+      <section class="panel summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Η παραγγελία σας</h2>
+        <dl>
+          <div><dt>Επιλεγμένο πακέτο</dt><dd id="summary-package">Δεν έχει επιλεγεί</dd></div>
+          <div id="summary-email-row" hidden><dt>Email</dt><dd id="summary-email"></dd></div>
+          <div id="summary-included-row" hidden><dt>Φωτογραφίες πακέτου</dt><dd id="summary-included"></dd></div>
+          <div><dt>Επιπλέον φωτογραφίες 15×20</dt><dd id="summary-small">0 · €0,00</dd></div>
+          <div id="summary-small-codes-row" hidden><dt>Κωδικοί 15×20</dt><dd id="summary-small-codes"></dd></div>
+          <div><dt>Επιπλέον φωτογραφίες 20×30</dt><dd id="summary-large">0 · €0,00</dd></div>
+          <div id="summary-large-codes-row" hidden><dt>Κωδικοί 20×30</dt><dd id="summary-large-codes"></dd></div>
+          <div class="total-row"><dt>Συνολικό ποσό</dt><dd><output id="total" aria-live="polite" aria-atomic="true">€0,00</output></dd></div>
+        </dl>
+      </section>
+
+      <section class="panel payment" aria-labelledby="payment-heading">
+        <span class="section-icon" aria-hidden="true">€</span>
+        <h2 id="payment-heading">Πληρωμή μέσω Revolut</h2>
+        <p class="secondary">Τηλέφωνο φωτογράφου</p>
+        <div class="copy-row"><strong class="phone-number">99827574</strong><button type="button" class="button secondary-button" id="copy-phone">Αντιγραφή αριθμού</button></div>
+        <p>Παρακαλούμε όπως κατά την πληρωμή μέσω Revolut αναγράψετε στην αιτιολογία της συναλλαγής το ονοματεπώνυμο του παιδιού σας και την τάξη του, ώστε να είναι δυνατή η αντιστοίχιση της πληρωμής με την παραγγελία σας.</p>
+        <div id="payment-feedback" class="feedback" role="status" aria-live="polite"></div>
+        <p class="secondary">Η πληρωμή γίνεται ξεχωριστά στην εφαρμογή Revolut. Η ιστοσελίδα δεν επεξεργάζεται και δεν επιβεβαιώνει πληρωμές.</p>
+      </section>
+
+      <section class="panel submission" aria-labelledby="submission-heading">
+        <h2 id="submission-heading">Αποστολή στον φωτογράφο</h2>
+        <div id="validation-summary" class="notice error-summary" role="alert" hidden></div>
+        <button type="submit" class="button primary-button" id="send-order">Αποστολή παραγγελίας μέσω SMS</button>
+        <p id="sms-instruction">Για την ολοκλήρωση της παραγγελίας σας, πατήστε «Αποστολή» στην εφαρμογή μηνυμάτων του κινητού σας.</p>
+        <button type="button" class="button secondary-button" id="copy-order">Αντιγραφή παραγγελίας</button>
+        <p class="secondary">Αν το SMS δεν ανοίξει ή δεν συμπληρωθεί το κείμενο, αντιγράψτε την παραγγελία και στείλτε την στον φωτογράφο στο <strong>99827574</strong>. Σε υπολογιστή μπορείτε να μεταφέρετε το κείμενο στο κινητό σας.</p>
+        <div id="copy-feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div id="manual-copy" hidden>
+          <label for="manual-copy-text">Κείμενο για χειροκίνητη αντιγραφή</label>
+          <textarea id="manual-copy-text" rows="8" readonly autocomplete="off"></textarea>
+          <p class="secondary">Επιλέξτε το κείμενο και πατήστε «Αντιγραφή» από το μενού της συσκευής σας.</p>
+        </div>
+      </section>
+      <p class="privacy">Τα στοιχεία που συμπληρώνετε στη φόρμα δεν αποθηκεύονται στην ιστοσελίδα μας. Η παραγγελία σας αποστέλλεται απευθείας στον φωτογράφο μέσω της εφαρμογής μηνυμάτων του κινητού σας.</p>
+    </form>
+  </main>
+  <footer>Σύνδεσμος Γονέων Κ΄ Νηπιαγωγείου Λεμεσού</footer>
+</body>
+</html>
