@@ -50,15 +50,13 @@ function orderMessage(order) {
   if (validateOrder(order).length) throw new Error('Η παραγγελία δεν είναι πλήρης.');
   const price = orderPrice(order);
   const lines = [
-    'ΠΑΡΑΓΓΕΛΙΑ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΗΣ ΦΩΤΟΓΡΑΦΙΣΗΣ', '',
-    'Ονοματεπώνυμο: ' + order.studentName, 'Τάξη: ' + order.studentClass, '',
-    'Πακέτο: ' + order.packageId + ' (' + euro(price.base) + ')'
+    order.studentName + ', ' + order.studentClass,
+    'Πακέτο ' + order.packageId + (order.included.length ? ': ' + order.included.join(',') : '')
   ];
   if (order.email) lines.push('Email: ' + order.email);
-  if (order.included.length) lines.push('Φωτογραφίες πακέτου: ' + order.included.join(', '));
-  if (order.small.length) lines.push('Επιπλέον 15×20: ' + order.small.join(', ') + ' (' + euro(price.small) + ')');
-  if (order.large.length) lines.push('Επιπλέον 20×30: ' + order.large.join(', ') + ' (' + euro(price.large) + ')');
-  lines.push('', 'Συνολικό ποσό: ' + euro(price.total));
+  if (order.small.length) lines.push('Έξτρα 15×20: ' + order.small.join(','));
+  if (order.large.length) lines.push('Έξτρα 20×30: ' + order.large.join(','));
+  lines.push('Σύνολο: ' + euro(price.total));
   return lines.join('\n');
 }
 
